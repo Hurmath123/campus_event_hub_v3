@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   THEME SYSTEM
+   One set of colour tokens (CSS variables). Light values live on :root,
+   dark values on .dark (class set on <html> by the script in index.html
+   and by the toggle). Components use the tokens (bg-bg, text-fg, ...),
+   so no component needs separate light/dark versions.
+------------------------------------------------------------------- */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f5f5f2;        /* page background (light) */
+  --surface: #ffffff;   /* cards, alternate sections */
+  --surface-2: #ebebe6; /* inputs, placeholders */
+  --fg: #171717;        /* main text */
+  --muted: #5c5c5c;     /* secondary text */
+  --line: #dcdcd5;      /* borders */
+  --brand: #f5e600;     /* electric yellow (brand colour, used as a fill) */
+  --on-brand: #111111;  /* text on top of yellow */
+  --accent: #171717;    /* "highlight" text colour: black on light ... */
+  --chart: #171717;     /* chart bars */
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #111111;
+  --surface: #1b1b1b;
+  --surface-2: #262626;
+  --fg: #ffffff;
+  --muted: #a5a5a5;
+  --line: #333333;
+  --accent: #f5e600;    /* ... yellow on dark */
+  --chart: #f5e600;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+  --color-chart: var(--chart);
+  --font-display: "Anton", Impact, "Arial Narrow Bold", sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* subtle theme transition (class utilities such as .transition override this) */
+body, header, nav, aside, main, section, footer, div, input, select, textarea, button, a, table, tr, td, th {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------
+   Reusable building blocks
+------------------------------------------------------------------- */
+.display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+  font-weight: 400;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.4rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+.btn-primary:hover:not(:disabled) { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.btn-outline { border-color: var(--fg); color: var(--fg); background: transparent; }
+.btn-outline:hover:not(:disabled) { background: var(--fg); color: var(--bg); }
+.btn-danger { border-color: #dc2626; color: #dc2626; background: transparent; }
+.btn-danger:hover:not(:disabled) { background: #dc2626; color: #fff; }
+.btn-sm { padding: 0.4rem 0.8rem; font-size: 0.75rem; }
+
+.input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+.input::placeholder { color: var(--muted); opacity: 0.8; }
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+
+.label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.chip {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.chip:hover { border-color: var(--fg); }
+.chip-active { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+
+.table-wrap { overflow-x: auto; }
+.table-wrap table { width: 100%; font-size: 0.875rem; text-align: left; border-collapse: collapse; }
+.table-wrap th { padding: 0.6rem 1rem 0.6rem 0; color: var(--muted); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.table-wrap td { padding: 0.7rem 1rem 0.7rem 0; border-top: 1px solid var(--line); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
